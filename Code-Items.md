@@ -1,33 +1,41 @@
 This page contains documentation for all code items.
 
-### Text
+### String
 
-Represents a DiamondFire text item:
+Represents a DiamondFire String item:
 
 ```py
-Text('hello %default.')
+String('hello, world')
 ```
 
-If a regular string is passed to a method as a chest parameter, it will automatically be converted to a text object:
+If a string literal is passed to a method as a chest parameter, it will automatically be converted to a `String` object:
 
 ```py
 # These do the same thing:
-player_action('SendMessage', Text('%default joined.'))
+player_action('SendMessage', String('%default joined.'))
 player_action('SendMessage', '%default joined.')
+```
+
+### Text
+
+Represents a DiamondFire Styled Text item:
+
+```py
+Text('hello %default.')
 ```
 
 ### Number
 
 Alias: `Num`
 
-Represents a DiamondFire number item:
+Represents a DiamondFire Number item:
 
 ```py
 Number(5)
 Number(3.14)
 ```
 
-If a regular integer or float is passed to a method as a chest parameter, it will automatically be converted to a num object:
+If an integer or float literal is passed to a method as a chest parameter, it will automatically be converted to a `Number` object:
 
 ```py
 # These do the same thing:
@@ -39,24 +47,24 @@ set_variable('=', Variable('number'), 10)
 
 Alias: `Var`
 
-Represents a DiamondFire variable item:
+Represents a DiamondFire Variable item:
 
 ```py
 Variable('num')
 Variable('text1')
 ```
 
-You can set variable values by using the `set_variable` method:
+You can set variable values by using the `set_variable` function:
 
 ```py
-set_variable('=', Variable('num'), 12)  # sets 'num' to 12
-set_variable('x', Variable('doubled'), Variable('num'), 2)  # sets 'doubled' to 24
+set_variable('=', Variable('num'), 12)  # Sets 'num' to 12
+set_variable('x', Variable('doubled'), Variable('num'), 2)  # Sets 'doubled' to 24
 ```
 
 You can set the scope of the variable using the `scope` argument:
 
 ```py
-set_variable('=', Variable('num1', scope='unsaved'), 12)  # `unsaved` is the same as a game variable.
+set_variable('=', Variable('num1', scope='unsaved'), 12)  # 'unsaved' is the same as a game variable.
 set_variable('=', Variable('num2', scope='saved'), 12)
 set_variable('=', Variable('num3', scope='local'), 12)
 ```
@@ -84,20 +92,20 @@ player_event('Join', [
 
 ### Item
 
-Represents a minecraft item:
+Represents a Minecraft item:
 
 ```py
 Item('stick', count=5)
 Item('stone', 64)
 ```
 
-To add extra data to an item, you can use any methods from the [mcitemlib](https://github.com/Amp63/mcitemlib) library
+To further modify an Item, you can use any methods from the [mcitemlib](https://github.com/Amp63/mcitemlib) module.
 
 ### Sound
 
 Alias: `Snd`
 
-Represents a DiamondFire sound item:
+Represents a DiamondFire Sound item:
 
 ```py
 Sound('Wood Break', pitch=1.5, vol=2.0)
@@ -116,7 +124,7 @@ player_event('Join', [
 
 ### Particle
 
-Represents a DiamondFire particle item:
+Represents a DiamondFire Particle item:
 
 ```py
 Particle({'particle':'Cloud','cluster':{'amount':1,'horizontal':0.0,'vertical':0.0},'data':{'x':1.0,'y':0.0,'z':0.0,'motionVariation':100}})
@@ -134,13 +142,13 @@ player_event('Join', [
 ])
 ```
 
-Currently, the particle object does not support colors.
+Currently, particle colors cannot be modified.
 
 ### Potion
 
 Alias: `Pot`
 
-Represents a DiamondFire potion item:
+Represents a DiamondFire Potion item:
 
 ```py
 # Gives speed 1 for 1 minute
@@ -160,7 +168,7 @@ player_event('Join', [
 
 ### Game Value
 
-Represents a DiamondFire game value item:
+Represents a DiamondFire Game Value item:
 
 ```py
 GameValue('Player Count')
@@ -182,7 +190,7 @@ function('printData', [
 
 Alias: `Vec`
 
-Represents a DiamondFire vector item:
+Represents a DiamondFire Vector item:
 
 ```py
 Vector(x=1.1, y=0.0, z=0.5)
@@ -201,7 +209,7 @@ player_event('Join', [
 
 ### Parameter
 
-Represents a DiamondFire parameter item:
+Represents a DiamondFire Parameter item:
 
 ```py
 Parameter('text', ParameterType.STRING)
