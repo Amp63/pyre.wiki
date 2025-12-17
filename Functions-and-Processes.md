@@ -13,7 +13,7 @@ function('giveApples', codeblocks=[
 
 ## Calling Functions and Processes
 
-To call a function or process, use the `call_function` or `start_process` functions:
+To call a function or process, use the `call_function` or `start_process` functions with the name of the function or process:
 
 ```py
 from dfpyre import *
