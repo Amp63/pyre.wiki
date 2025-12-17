@@ -31,7 +31,7 @@ function('grounded', codeblocks=[
 ])
 ```
 
-## Loops
+## Repeat
 
 When creating loops, the syntax is the same:
 
