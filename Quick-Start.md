@@ -13,9 +13,9 @@ To create a template, use the `player_event`, `entity_event`, `function`, or `pr
 ```py
 from dfpyre import *
 
-player_event('Join', codeblocks=[
-    player_action('SendMessage', Text('%default has joined!'), target=Target.ALL_PLAYERS),
-    player_action('GiveItems', Item('diamond_sword'), Item('steak', 10))
+PlayerEvent.Join(codeblocks=[
+    PlayerAction.SendMessage(Text('%default has joined!'), target=Target.ALL_PLAYERS),
+    PlayerAction.GiveItems([Item('diamond_sword'), Item('steak', 10)])
 ])
 ```
 
@@ -26,9 +26,9 @@ If you've installed CodeClient, use the `build_and_send` method to build the tem
 ```py
 from dfpyre import *
 
-player_event('Join', codeblocks=[
-    player_action('SendMessage', Text('%default has joined!'), target=Target.ALL_PLAYERS),
-    player_action('GiveItems', Item('diamond_sword'), Item('steak', 10))
+PlayerEvent.Join(codeblocks=[
+    PlayerAction.SendMessage(Text('%default has joined!'), target=Target.ALL_PLAYERS),
+    PlayerAction.GiveItems([Item('diamond_sword'), Item('steak', 10)])
 ]).build_and_send()
 ```
 
