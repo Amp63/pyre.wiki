@@ -35,8 +35,8 @@ Use the `insert` method to insert additional codeblocks into an existing templat
 ```py
 from dfpyre import *
 
-my_template = player_event('Join', [
-  player_action('SendMessage', '%default has joined!', target=Target.ALL_PLAYERS)
+my_template = PlayerEvent.Join([
+    PlayerAction.SendMessage('%default has joined!', target=Target.ALL_PLAYERS)
 ])
-my_template.insert(player_action('SendMessage', 'Welcome!'))  # Adds a new codeblock to the end of the template
+my_template.insert(PlayerAction.SendMessage('Welcome!'))  # Adds a new codeblock to the end of the template
 ```
