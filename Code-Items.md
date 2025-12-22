@@ -12,8 +12,8 @@ If a string literal is passed to a method as a chest parameter, it will automati
 
 ```py
 # These do the same thing:
-player_action('SendMessage', String('%default joined.'))
-player_action('SendMessage', '%default joined.')
+PlayerAction.SendMessage(String('%default joined.'))
+PlayerAction.SendMessage('%default joined.')
 ```
 
 ### Text
@@ -39,8 +39,8 @@ If an integer or float literal is passed to a method as a chest parameter, it wi
 
 ```py
 # These do the same thing:
-set_variable('=', Variable('number'), Number(10))
-set_variable('=', Variable('number'), 10)
+SetVariable.Assign(Variable('number'), Number(10))
+SetVariable.Assign(Variable('number'), 10)
 ```
 
 ### Variable
@@ -57,16 +57,16 @@ Variable('text1')
 You can set variable values by using the `set_variable` function:
 
 ```py
-set_variable('=', Variable('num'), 12)  # Sets 'num' to 12
-set_variable('x', Variable('doubled'), Variable('num'), 2)  # Sets 'doubled' to 24
+SetVariable.Assign(Variable('num'), 12)  # Sets 'num' to 12
+SetVariable.Multiply(Variable('doubled'), [Variable('num'), 2])  # Sets 'doubled' to 24
 ```
 
 You can set the scope of the variable using the `scope` argument:
 
 ```py
-set_variable('=', Variable('num1', scope='unsaved'), 12)  # 'unsaved' is the same as a game variable.
-set_variable('=', Variable('num2', scope='saved'), 12)
-set_variable('=', Variable('num3', scope='local'), 12)
+SetVariable.Assign(Variable('num1', scope='unsaved'), 12)  # 'unsaved' is the same as a game variable.
+SetVariable.Assign(Variable('num2', scope='saved'), 12)
+SetVariable.Assign(Variable('num3', scope='local'), 12)
 ```
 
 ### Location
@@ -85,8 +85,8 @@ Example:
 # Teleport player on join
 from dfpyre import *
 
-player_event('Join', [
-  player_action('Teleport', Location(10, 50, 10))
+PlayerEvent.Join([
+    PlayerAction.Teleport(Location(10, 50, 10))
 ])
 ```
 
@@ -117,8 +117,8 @@ Example:
 # Plays 'Grass Place' sound on join
 from dfpyre import *
 
-player_event('Join', [
-  player_action('PlaySound', Sound('Grass Place'))
+PlayerEvent.Join([
+    PlayerAction.PlaySound(Sound('Grass Place'))
 ])
 ```
 
@@ -137,8 +137,8 @@ Example:
 from dfpyre import *
 
 part = Particle({'particle':'Cloud','cluster':{'amount':1,'horizontal':0.0,'vertical':0.0},'data':{'x':1.0,'y':0.0,'z':0.0,'motionVariation':100}})
-player_event('Join', [
-  player_action('Particle', part, Location(5, 50, 5))
+PlayerEvent.Join([
+    PlayerAction.Particle(part, Location(5, 50, 5))
 ])
 ```
 
@@ -161,8 +161,8 @@ Example:
 # Gives the player infinite saturation 10
 from dfpyre import *
 
-player_event('Join', [
-  player_action('GivePotion', Potion('Saturation', amp=10))
+PlayerEvent.Join([
+    PlayerAction.GivePotion(Potion('Saturation', amp=10))
 ])
 ```
 
@@ -181,8 +181,8 @@ Example:
 # Function that prints player count and CPU usage
 from dfpyre import *
 
-function('printData', [
-  player_action('SendMessage', GameValue('Player Count'), GameValue('CPU Usage'))
+Function('printData', codeblocks=[
+    PlayerAction.SendMessage([GameValue('Player Count'), GameValue('CPU Usage')])
 ])
 ```
 
@@ -202,8 +202,8 @@ Example:
 # Sets the player's x velocity to 1.0 on join
 from dfpyre import *
 
-player_event('Join', [
-  player_action('SetVelocity', Vector(x=1.0, y=0.0, z=0.0))
+PlayerEvent.Join([
+    PlayerAction.SetVelocity(Vector(x=1.0, y=0.0, z=0.0))
 ])
 ```
 
@@ -221,8 +221,8 @@ Example:
 # Builds a function that says "Hello, [name]" where `name` is the inputted parameter.
 from dfpyre import *
 
-name_parameter = parameter('name', ParameterType.TEXT)
-function('SayHi', name_parameter, codeblocks=[
-  player_action('SendMessage', 'Hello, ', Variable('name', 'line'))
+name_parameter = Parameter('name', ParameterType.TEXT)
+Function('SayHi', name_parameter, codeblocks=[
+    PlayerAction.SendMessage(['Hello, ', Variable('name', 'line')])
 ])
 ```
