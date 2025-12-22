@@ -6,8 +6,8 @@ To create a function or process, start the template with `function` or `process`
 # Function that gives a player 64 golden apples
 from dfpyre import *
 
-function('giveApples', codeblocks=[
-    player_action('GiveItems', Item('golden_apple', 64))
+Function('giveApples', codeblocks=[
+    PlayerAction.GiveItems(Item('golden_apple', 64))
 ])
 ```
 
@@ -18,8 +18,8 @@ To call a function or process, use the `call_function` or `start_process` functi
 ```py
 from dfpyre import *
 
-player_event('Join', [
-    call_function('giveApples'),
-    start_process('playerLoop')
+PlayerEvent.Join([
+    CallFunction('giveApples'),
+    StartProcess('playerLoop')
 ])
 ```
