@@ -127,22 +127,20 @@ PlayerEvent.Join([
 Represents a DiamondFire Particle item:
 
 ```py
-Particle({'particle':'Cloud','cluster':{'amount':1,'horizontal':0.0,'vertical':0.0},'data':{'x':1.0,'y':0.0,'z':0.0,'motionVariation':100}})
+Particle.Cloud(amount=5, horizontal_spread=0.5, motion=(0, 1, 0), motion_variation=20)
 ```
 
 Example:
 
 ```py
-# Plays a white cloud particle effect at 5, 50, 5
+# Plays a upward-moving white cloud particle effect at 5, 50, 5
 from dfpyre import *
 
-part = Particle({'particle':'Cloud','cluster':{'amount':1,'horizontal':0.0,'vertical':0.0},'data':{'x':1.0,'y':0.0,'z':0.0,'motionVariation':100}})
+part = Particle.Cloud(amount=5, horizontal_spread=0.5, motion=(0, 1, 0), motion_variation=20)
 PlayerEvent.Join([
     PlayerAction.Particle(part, Location(5, 50, 5))
 ])
 ```
-
-Currently, particle colors cannot be modified.
 
 ### Potion
 
